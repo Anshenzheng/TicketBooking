@@ -98,6 +98,41 @@ public class AdminController {
         }
     }
 
+    @GetMapping("/tickets")
+    public ResponseEntity<List<Map<String, Object>>> getAllTickets() {
+        List<Ticket> tickets = ticketService.getAllTickets();
+        List<Map<String, Object>> result = tickets.stream().map(ticket -> {
+            Map<String, Object> map = new HashMap<>();
+            map.put("id", ticket.getId());
+            map.put("name", ticket.getName());
+            map.put("description", ticket.getDescription());
+            map.put("price", ticket.getPrice());
+            map.put("defaultStock", ticket.getDefaultStock());
+            map.put("active", ticket.getActive());
+            return map;
+        }).collect(Collectors.toList());
+        return ResponseEntity.ok(result);
+    }
+
+    @GetMapping("/tickets/{id}")
+    public ResponseEntity<Map<String, Object>> getTicketById(@PathVariable Long id) {
+        try {
+            Ticket ticket = ticketService.getTicketById(id);
+            Map<String, Object> result = new HashMap<>();
+            result.put("id", ticket.getId());
+            result.put("name", ticket.getName());
+            result.put("description", ticket.getDescription());
+            result.put("price", ticket.getPrice());
+            result.put("defaultStock", ticket.getDefaultStock());
+            result.put("active", ticket.getActive());
+            return ResponseEntity.ok(result);
+        } catch (RuntimeException e) {
+            Map<String, Object> error = new HashMap<>();
+            error.put("message", e.getMessage());
+            return ResponseEntity.badRequest().body(error);
+        }
+    }
+
     @PostMapping("/tickets")
     public ResponseEntity<?> createTicket(@RequestBody Ticket ticket) {
         try {
