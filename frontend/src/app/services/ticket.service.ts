@@ -8,6 +8,7 @@ export interface Ticket {
   description: string;
   price: number;
   defaultStock: number;
+  active: boolean;
 }
 
 export interface TimeSlot {
