@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
+import { HttpErrorResponse } from '@angular/common/http';
 import { TicketService, Ticket, TimeSlot } from '../../services/ticket.service';
 import { OrderService, BookingRequest } from '../../services/order.service';
 import { AuthService, User } from '../../services/auth.service';
@@ -418,8 +419,8 @@ export class TicketBookingComponent implements OnInit {
           this.router.navigate(['/my-orders']);
         }, 2000);
       },
-      error: (error) => {
-        this.errorMessage = error.error?.message || '预约失败，请稍后重试';
+      error: (error: HttpErrorResponse) => {
+        this.errorMessage = (error.error as any)?.message || '预约失败，请稍后重试';
         this.submitting = false;
       }
     });
