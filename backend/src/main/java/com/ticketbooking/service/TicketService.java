@@ -24,6 +24,10 @@ public class TicketService {
         return ticketRepository.findByActiveTrue();
     }
 
+    public List<Ticket> getAllTickets() {
+        return ticketRepository.findAll();
+    }
+
     public Ticket getTicketById(Long id) {
         return ticketRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("门票不存在"));

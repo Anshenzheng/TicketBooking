@@ -35,6 +35,10 @@ export class TicketService {
     return this.http.get<Ticket[]>(`${this.apiUrl}/tickets`);
   }
 
+  getAllTicketsAdmin(): Observable<Ticket[]> {
+    return this.http.get<Ticket[]>(`${this.adminApiUrl}/tickets`);
+  }
+
   getTicketById(id: number): Observable<Ticket> {
     return this.http.get<Ticket>(`${this.apiUrl}/tickets/${id}`);
   }

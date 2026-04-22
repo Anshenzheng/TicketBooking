@@ -57,11 +57,9 @@ public class BookingOrder {
     private LocalDateTime updatedAt;
 
     public enum OrderStatus {
-        PENDING,
         PAID,
         VERIFIED,
-        CANCELLED,
-        EXPIRED
+        CANCELLED
     }
 
     @PrePersist
@@ -69,7 +67,7 @@ public class BookingOrder {
         createdAt = LocalDateTime.now();
         updatedAt = LocalDateTime.now();
         if (status == null) {
-            status = OrderStatus.PENDING;
+            status = OrderStatus.PAID;
         }
     }
 

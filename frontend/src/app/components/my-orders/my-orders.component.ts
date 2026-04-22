@@ -101,8 +101,7 @@ export class MyOrdersComponent implements OnInit {
 
   statusOptions = [
     { label: '全部', value: '' },
-    { label: '待支付', value: 'PENDING' },
-    { label: '已支付', value: 'PAID' },
+    { label: '待核验', value: 'PAID' },
     { label: '已核验', value: 'VERIFIED' },
     { label: '已取消', value: 'CANCELLED' }
   ];
@@ -137,22 +136,18 @@ export class MyOrdersComponent implements OnInit {
 
   getStatusClass(status: string): string {
     const classMap: Record<string, string> = {
-      'PENDING': 'status-pending',
       'PAID': 'status-paid',
       'VERIFIED': 'status-verified',
-      'CANCELLED': 'status-cancelled',
-      'EXPIRED': 'status-cancelled'
+      'CANCELLED': 'status-cancelled'
     };
-    return classMap[status] || 'status-pending';
+    return classMap[status] || 'status-paid';
   }
 
   getStatusLabel(status: string): string {
     const labelMap: Record<string, string> = {
-      'PENDING': '待支付',
-      'PAID': '已支付',
+      'PAID': '待核验',
       'VERIFIED': '已核验',
-      'CANCELLED': '已取消',
-      'EXPIRED': '已过期'
+      'CANCELLED': '已取消'
     };
     return labelMap[status] || status;
   }

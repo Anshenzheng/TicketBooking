@@ -186,8 +186,7 @@ export class OrderManagementComponent implements OnInit {
 
   statusOptions = [
     { label: '全部', value: '' },
-    { label: '待支付', value: 'PENDING' },
-    { label: '已支付', value: 'PAID' },
+    { label: '待核验', value: 'PAID' },
     { label: '已核验', value: 'VERIFIED' },
     { label: '已取消', value: 'CANCELLED' }
   ];
@@ -209,7 +208,7 @@ export class OrderManagementComponent implements OnInit {
     this.orderService.getAllOrders().subscribe({
       next: (orders) => {
         this.orders = orders;
-        this.filteredOrders = [...orders];
+        this.filterByStatus(this.selectedStatus);
         this.loading = false;
       },
       error: () => {
@@ -225,6 +224,20 @@ export class OrderManagementComponent implements OnInit {
     } else {
       this.filteredOrders = this.orders.filter(o => o.status === status);
     }
+  }
+
+  updateOrderStatus(orderId: number, newStatus: string, verifiedAt?: string, verifiedBy?: string): void {
+    const order = this.orders.find(o => o.id === orderId);
+    if (order) {
+      order.status = newStatus;
+      if (verifiedAt) {
+        order.verifiedAt = verifiedAt;
+      }
+      if (verifiedBy) {
+        order.verifiedBy = verifiedBy;
+      }
+    }
+    this.filterByStatus(this.selectedStatus);
   }
 
   verifyByOrderNo(): void {
@@ -254,15 +267,18 @@ export class OrderManagementComponent implements OnInit {
     }
 
     this.orderService.verifyOrder(order.id).subscribe({
-      next: () => {
+      next: (response) => {
         alert('核验成功！');
-        order.status = 'VERIFIED';
-        order.verifiedAt = new Date().toISOString();
+        const now = new Date().toISOString();
+        const verifiedBy = '管理员';
+        
         if (this.verifyResult?.id === order.id) {
           this.verifyResult.status = 'VERIFIED';
-          this.verifyResult.verifiedAt = order.verifiedAt;
+          this.verifyResult.verifiedAt = now;
+          this.verifyResult.verifiedBy = verifiedBy;
         }
-        this.filterByStatus(this.selectedStatus);
+        
+        this.updateOrderStatus(order.id, 'VERIFIED', now, verifiedBy);
       },
       error: (error) => {
         alert(error.error?.message || '核验失败');
@@ -276,10 +292,10 @@ export class OrderManagementComponent implements OnInit {
     }
 
     this.orderService.verifyOrder(order.id).subscribe({
-      next: () => {
+      next: (response) => {
         alert('核验成功！');
-        order.status = 'VERIFIED';
-        this.filterByStatus(this.selectedStatus);
+        const now = new Date().toISOString();
+        this.updateOrderStatus(order.id, 'VERIFIED', now, '管理员');
       },
       error: (error) => {
         alert(error.error?.message || '核验失败');
@@ -289,22 +305,18 @@ export class OrderManagementComponent implements OnInit {
 
   getStatusClass(status: string): string {
     const classMap: Record<string, string> = {
-      'PENDING': 'status-pending',
       'PAID': 'status-paid',
       'VERIFIED': 'status-verified',
-      'CANCELLED': 'status-cancelled',
-      'EXPIRED': 'status-cancelled'
+      'CANCELLED': 'status-cancelled'
     };
-    return classMap[status] || 'status-pending';
+    return classMap[status] || 'status-paid';
   }
 
   getStatusLabel(status: string): string {
     const labelMap: Record<string, string> = {
-      'PENDING': '待支付',
-      'PAID': '已支付',
+      'PAID': '待核验',
       'VERIFIED': '已核验',
-      'CANCELLED': '已取消',
-      'EXPIRED': '已过期'
+      'CANCELLED': '已取消'
     };
     return labelMap[status] || status;
   }
