@@ -32,7 +32,7 @@ import { AuthService } from '../../services/auth.service';
           display: flex;
           flex-direction: column;
         ">
-          <div style="
+          <div class="ticket-card-header" style="
             height: 160px;
             background: linear-gradient(135deg, #8B4513 0%, #CD853F 50%, #A66B3A 100%);
             margin: -24px -24px 20px -24px;
@@ -43,15 +43,6 @@ import { AuthService } from '../../services/auth.service';
             position: relative;
             overflow: hidden;
           ">
-            <div style="
-              position: absolute;
-              top: 0;
-              left: 0;
-              right: 0;
-              bottom: 0;
-              background: url('data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\"><circle cx=\"20\" cy=\"80\" r=\"15\" fill=\"rgba(255,255,255,0.1)\"/><circle cx=\"80\" cy=\"70\" r=\"20\" fill=\"rgba(255,255,255,0.08)\"/><circle cx=\"50\" cy=\"30\" r=\"10\" fill=\"rgba(255,255,255,0.12)\"/></svg>');
-              opacity: 0.5;
-            "></div>
             <div style="position: relative; z-index: 1; text-align: center;">
               <div style="font-size: 56px; margin-bottom: 8px;">🏔️</div>
               <div style="color: white; font-size: 14px; opacity: 0.9;">青城山风景区</div>
