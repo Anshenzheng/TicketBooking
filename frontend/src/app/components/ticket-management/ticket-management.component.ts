@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { HttpErrorResponse } from '@angular/common/http';
 import { TicketService, Ticket, TimeSlot } from '../../services/ticket.service';
 
 @Component({
@@ -282,8 +283,8 @@ export class TicketManagementComponent implements OnInit {
           this.resetForm();
           this.loadTickets();
         },
-        error: (error) => {
-          alert(error.error?.message || '修改失败');
+        error: (error: HttpErrorResponse) => {
+          alert((error.error as any)?.message || '修改失败');
           this.submitting = false;
         }
       });
@@ -294,8 +295,8 @@ export class TicketManagementComponent implements OnInit {
           this.resetForm();
           this.loadTickets();
         },
-        error: (error) => {
-          alert(error.error?.message || '添加失败');
+        error: (error: HttpErrorResponse) => {
+          alert((error.error as any)?.message || '添加失败');
           this.submitting = false;
         }
       });
@@ -354,8 +355,8 @@ export class TicketManagementComponent implements OnInit {
           this.loadTimeSlots(ticketId);
         }
       },
-      error: (error) => {
-        alert(error.error?.message || '生成失败');
+      error: (error: HttpErrorResponse) => {
+        alert((error.error as any)?.message || '生成失败');
         this.generatingSlots = false;
       }
     });
@@ -398,8 +399,8 @@ export class TicketManagementComponent implements OnInit {
         this.addingTimeSlotForTicket = null;
         this.loadTimeSlots(ticketId);
       },
-      error: (error) => {
-        alert(error.error?.message || '添加失败');
+      error: (error: HttpErrorResponse) => {
+        alert((error.error as any)?.message || '添加失败');
         this.submittingTimeSlot = false;
       }
     });

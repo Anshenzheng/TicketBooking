@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { HttpErrorResponse } from '@angular/common/http';
 import { OrderService, Order } from '../../services/order.service';
 
 @Component({
@@ -173,8 +174,8 @@ export class MyOrdersComponent implements OnInit {
         order.status = 'CANCELLED';
         this.filterByStatus(this.selectedStatus);
       },
-      error: (error) => {
-        alert(error.error?.message || '取消失败');
+      error: (error: HttpErrorResponse) => {
+        alert((error.error as any)?.message || '取消失败');
       }
     });
   }

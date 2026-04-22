@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, AbstractControl, ValidationErrors, ValidatorFn } from '@angular/forms';
 import { Router } from '@angular/router';
+import { HttpErrorResponse } from '@angular/common/http';
 import { AuthService } from '../../services/auth.service';
 
 export const idCardValidator: ValidatorFn = (control: AbstractControl): ValidationErrors | null => {
@@ -219,8 +220,8 @@ export class RegisterComponent {
           this.router.navigate(['/login']);
         }, 2000);
       },
-      error: (error) => {
-        this.errorMessage = error.error?.message || '注册失败，请稍后重试';
+      error: (error: HttpErrorResponse) => {
+        this.errorMessage = (error.error as any)?.message || '注册失败，请稍后重试';
         this.loading = false;
       }
     });

@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
+import { HttpErrorResponse } from '@angular/common/http';
 import { AuthService } from '../../services/auth.service';
 
 @Component({
@@ -124,8 +125,8 @@ export class LoginComponent {
             this.router.navigate(['/tickets']);
           }
         },
-        error: (error) => {
-          this.errorMessage = error.error?.message || '登录失败，请检查用户名和密码';
+        error: (error: HttpErrorResponse) => {
+          this.errorMessage = (error.error as any)?.message || '登录失败，请检查用户名和密码';
           this.loading = false;
         }
       });

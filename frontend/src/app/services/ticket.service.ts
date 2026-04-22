@@ -65,4 +65,8 @@ export class TicketService {
   getAllTimeSlots(ticketId: number): Observable<TimeSlot[]> {
     return this.http.get<TimeSlot[]>(`${this.adminApiUrl}/tickets/${ticketId}/timeslots`);
   }
+
+  createTimeSlot(ticketId: number, timeSlotData: any): Observable<any> {
+    return this.http.post(`${this.adminApiUrl}/tickets/${ticketId}/timeslots`, timeSlotData);
+  }
 }

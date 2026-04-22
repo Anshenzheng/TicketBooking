@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { HttpErrorResponse } from '@angular/common/http';
 import { OrderService, Order } from '../../services/order.service';
 
 @Component({
@@ -254,8 +255,8 @@ export class OrderManagementComponent implements OnInit {
         this.verifyResult = order;
         this.verifying = false;
       },
-      error: (error) => {
-        alert(error.error?.message || '未找到该订单');
+      error: (error: HttpErrorResponse) => {
+        alert((error.error as any)?.message || '未找到该订单');
         this.verifying = false;
       }
     });
@@ -280,8 +281,8 @@ export class OrderManagementComponent implements OnInit {
         
         this.updateOrderStatus(order.id, 'VERIFIED', now, verifiedBy);
       },
-      error: (error) => {
-        alert(error.error?.message || '核验失败');
+      error: (error: HttpErrorResponse) => {
+        alert((error.error as any)?.message || '核验失败');
       }
     });
   }
@@ -297,8 +298,8 @@ export class OrderManagementComponent implements OnInit {
         const now = new Date().toISOString();
         this.updateOrderStatus(order.id, 'VERIFIED', now, '管理员');
       },
-      error: (error) => {
-        alert(error.error?.message || '核验失败');
+      error: (error: HttpErrorResponse) => {
+        alert((error.error as any)?.message || '核验失败');
       }
     });
   }
